@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="Carteira da ZinidTech: junte os extratos das suas contas e cartões num lugar só e controle seus gastos, sem internet e sem login no banco.">
+  <title>Carteira ZinidTech</title>
+  <link rel="icon" href="./icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/zt-apps.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div class="zt-app" id="principal">
+    <header class="zt-barra">
+      <h1>Carteira<span class="zt-ponto">.</span></h1>
+      <button class="zt-icone-botao" id="abrir-importar" type="button" aria-label="Importar extrato" title="Importar extrato"></button>
+      <button class="zt-icone-botao" id="abrir-opcoes" type="button" aria-label="Opções" title="Opções"></button>
+    </header>
+
+    <nav class="abas" role="tablist" aria-label="Telas">
+      <button class="aba" role="tab" id="aba-resumo" data-tela="resumo" aria-selected="true" type="button">Resumo</button>
+      <button class="aba" role="tab" id="aba-extrato" data-tela="extrato" aria-selected="false" type="button">Extrato</button>
+      <button class="aba" role="tab" id="aba-contas" data-tela="contas" aria-selected="false" type="button">Contas</button>
+    </nav>
+
+    <div class="mes-barra" id="mes-barra">
+      <button class="zt-icone-botao" id="mes-anterior" type="button" aria-label="Mês anterior"></button>
+      <strong id="mes-nome" aria-live="polite"></strong>
+      <button class="zt-icone-botao" id="mes-seguinte" type="button" aria-label="Mês seguinte"></button>
+    </div>
+
+    <main class="zt-conteudo" id="conteudo">
+      <!-- Primeira vez -->
+      <div class="zt-vazio" id="boas-vindas" hidden>
+        <img src="./icone.svg" alt="">
+        <strong>Suas contas num lugar só</strong>
+        <p>Cadastre suas contas e cartões e abra os extratos que o banco deixa baixar (OFX ou planilha CSV). Tudo fica só neste aparelho.</p>
+        <div class="acoes-vazio">
+          <button class="zt-botao zt-botao--principal" id="vazio-conta" type="button">Adicionar conta</button>
+          <button class="zt-botao" id="vazio-importar" type="button">Importar extrato</button>
+        </div>
+      </div>
+
+      <!-- Resumo -->
+      <section class="tela" id="tela-resumo" role="tabpanel" aria-labelledby="aba-resumo">
+        <div class="zt-cartao saldo-total">
+          <span class="zt-rotulo">Saldo de todas as contas</span>
+          <strong class="valor-grande" id="saldo-total"></strong>
+          <div class="mini-contas" id="mini-contas"></div>
+        </div>
+
+        <div class="zt-cartao mes-numeros">
+          <div><span>Entrou</span><strong class="positivo" id="mes-entradas"></strong></div>
+          <div><span>Saiu</span><strong id="mes-gastos"></strong></div>
+          <div class="sobrou"><span>Sobrou</span><strong id="mes-resultado"></strong></div>
+        </div>
+
+        <div class="zt-cartao bloco">
+          <div class="bloco-topo"><h2>Gastos por categoria</h2></div>
+          <ul class="barras" id="barras-categorias"></ul>
+          <p class="zt-apoio vazio-bloco" id="sem-gastos" hidden>Nenhum gasto neste mês.</p>
+        </div>
+
+        <div class="zt-cartao bloco">
+          <div class="bloco-topo"><h2>Orçamento do mês</h2><button class="zt-botao zt-botao--texto" id="definir-orcamento" type="button">Definir</button></div>
+          <ul class="barras" id="barras-orcamento"></ul>
+          <p class="zt-apoio vazio-bloco" id="sem-orcamento" hidden>Defina um limite por categoria para ver quanto ainda pode gastar no mês.</p>
+        </div>
+
+        <div class="zt-cartao bloco">
+          <div class="bloco-topo"><h2>Últimos 6 meses</h2></div>
+          <div class="colunas" id="colunas-meses" role="img" aria-label="Entradas e gastos dos últimos 6 meses"></div>
+          <div class="legenda"><span class="ponto-legenda entrada"></span>Entrou <span class="ponto-legenda saida"></span>Saiu</div>
+        </div>
+      </section>
+
+      <!-- Extrato -->
+      <section class="tela" id="tela-extrato" role="tabpanel" aria-labelledby="aba-extrato" hidden>
+        <div class="zt-busca">
+          <span id="icone-busca"></span>
+          <input class="zt-campo" id="busca" type="search" placeholder="Buscar em todos os meses" aria-label="Buscar lançamento" autocomplete="off">
+        </div>
+        <div class="filtros">
+          <select class="zt-campo" id="filtro-conta" aria-label="Filtrar por conta"></select>
+          <select class="zt-campo" id="filtro-categoria" aria-label="Filtrar por categoria"></select>
+        </div>
+        <p class="zt-apoio total-filtro" id="total-filtro"></p>
+        <div id="lista-extrato"></div>
+        <p class="zt-apoio vazio-bloco" id="sem-lancamentos" hidden>Nenhum lançamento por aqui.</p>
+      </section>
+
+      <!-- Contas -->
+      <section class="tela" id="tela-contas" role="tabpanel" aria-labelledby="aba-contas" hidden>
+        <ul class="zt-lista" id="lista-contas" aria-label="Contas"></ul>
+        <button class="zt-botao botao-largo" id="nova-conta" type="button">Adicionar conta</button>
+        <p class="zt-apoio dica-contas">Toque numa conta para mudar o nome, o tipo ou o saldo inicial.</p>
+      </section>
+    </main>
+
+    <button class="zt-fab" id="novo-lancamento" type="button" aria-label="Novo lançamento"></button>
+  </div>
+
+  <!-- Lançamento: novo ou editar -->
+  <section class="zt-folha" id="folha-lancamento" hidden role="dialog" aria-modal="true" aria-labelledby="lancamento-titulo">
+    <header class="folha-topo">
+      <button class="zt-icone-botao" type="button" data-fechar aria-label="Fechar"></button>
+      <h2 id="lancamento-titulo">Novo lançamento</h2>
+    </header>
+    <form class="folha-corpo formulario" id="form-lancamento" autocomplete="off" novalidate>
+      <div class="segmentos" id="tipo-lancamento" role="radiogroup" aria-label="Tipo">
+        <button type="button" role="radio" data-tipo="gasto" aria-checked="true">Gasto</button>
+        <button type="button" role="radio" data-tipo="entrada" aria-checked="false">Entrada</button>
+        <button type="button" role="radio" data-tipo="transferencia" aria-checked="false">Transferência</button>
+      </div>
+      <label>Valor (R$)
+        <input class="zt-campo campo-valor" id="l-valor" inputmode="decimal" placeholder="0,00" maxlength="20" required>
+      </label>
+      <label>Descrição
+        <input class="zt-campo" id="l-descricao" maxlength="200" placeholder="Ex.: Padaria, salário, conta de luz">
+      </label>
+      <label><span id="rotulo-conta">Conta</span>
+        <select class="zt-campo" id="l-conta"></select>
+      </label>
+      <label id="campo-destino" hidden>Para a conta
+        <select class="zt-campo" id="l-destino"></select>
+      </label>
+      <label id="campo-categoria">Categoria
+        <select class="zt-campo" id="l-categoria"></select>
+      </label>
+      <div class="lembrar" id="campo-lembrar" hidden>
+        <label class="linha-check"><input class="zt-check" type="checkbox" id="l-lembrar"> Usar esta categoria sempre que aparecer a palavra</label>
+        <input class="zt-campo" id="l-palavra" maxlength="60" aria-label="Palavra que define a categoria">
+      </div>
+      <label>Data
+        <input class="zt-campo" id="l-data" type="date" required>
+      </label>
+      <label>Observação
+        <textarea class="zt-campo" id="l-nota" rows="2" maxlength="500" placeholder="Opcional"></textarea>
+      </label>
+      <p class="zt-apoio" id="l-origem" hidden></p>
+      <p class="erro" id="l-erro" role="alert"></p>
+      <div class="folha-rodape">
+        <button class="zt-botao zt-botao--principal" type="submit" id="l-salvar">Salvar</button>
+        <button class="zt-botao zt-botao--texto perigo" type="button" id="l-apagar" hidden>Apagar lançamento</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Conta: nova ou editar -->
+  <section class="zt-folha" id="folha-conta" hidden role="dialog" aria-modal="true" aria-labelledby="conta-titulo">
+    <header class="folha-topo">
+      <button class="zt-icone-botao" type="button" data-fechar aria-label="Fechar"></button>
+      <h2 id="conta-titulo">Nova conta</h2>
+    </header>
+    <form class="folha-corpo formulario" id="form-conta" autocomplete="off" novalidate>
+      <label>Nome da conta
+        <input class="zt-campo" id="c-nome" maxlength="40" placeholder="Ex.: Nubank, Caixa, Dinheiro" required>
+      </label>
+      <label>Banco
+        <input class="zt-campo" id="c-banco" maxlength="40" placeholder="Opcional">
+      </label>
+      <label>Tipo
+        <select class="zt-campo" id="c-tipo"></select>
+      </label>
+      <label>Saldo antes do primeiro lançamento (R$)
+        <input class="zt-campo campo-valor" id="c-saldo" inputmode="decimal" placeholder="0,00" maxlength="20">
+        <small class="zt-apoio">Use o sinal de menos para dívida, como a fatura em aberto de um cartão.</small>
+      </label>
+      <p class="zt-apoio" id="c-resumo" hidden></p>
+      <p class="erro" id="c-erro" role="alert"></p>
+      <div class="folha-rodape">
+        <button class="zt-botao zt-botao--principal" type="submit">Salvar</button>
+        <button class="zt-botao zt-botao--texto perigo" type="button" id="c-apagar" hidden>Apagar conta</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Importar extrato -->
+  <section class="zt-folha" id="folha-importar" hidden role="dialog" aria-modal="true" aria-labelledby="importar-titulo">
+    <header class="folha-topo">
+      <button class="zt-icone-botao" type="button" data-fechar aria-label="Fechar"></button>
+      <h2 id="importar-titulo">Importar extrato</h2>
+    </header>
+    <div class="folha-corpo">
+      <div id="passo-arquivo" class="formulario">
+        <label>Para qual conta?
+          <select class="zt-campo" id="i-conta"></select>
+        </label>
+        <button class="opcao" id="i-escolher" type="button">
+          <span class="opcao-icone destaque" data-icone="arquivo"></span>
+          <span><strong>Escolher o arquivo do extrato</strong><small>OFX (Money) ou planilha CSV, baixado no app ou site do banco</small></span>
+        </button>
+        <div class="zt-cartao dicas">
+          <strong>Onde achar o arquivo</strong>
+          <p class="zt-apoio">No app ou site do banco, procure em <b>Extrato</b> por <b>Exportar</b>, <b>Baixar</b> ou <b>Compartilhar</b> e escolha <b>OFX</b> (às vezes chamado de Money ou Quicken). Se só houver planilha, escolha <b>CSV</b>.</p>
+          <p class="zt-apoio">O app não entra na sua conta do banco e não usa internet: ele só lê o arquivo que você abrir.</p>
+        </div>
+      </div>
+
+      <div id="passo-colunas" class="formulario" hidden>
+        <p class="zt-apoio">Confira quais colunas da planilha são a data, a descrição e o valor. Se a planilha separa entrada e saída em duas colunas, deixe Valor em branco.</p>
+        <div class="grade-2">
+          <label>Data<select class="zt-campo" id="i-col-data"></select></label>
+          <label>Formato da data<select class="zt-campo" id="i-formato">
+            <option value="dma">dia/mês/ano</option><option value="mda">mês/dia/ano</option><option value="amd">ano-mês-dia</option>
+          </select></label>
+          <label>Descrição<select class="zt-campo" id="i-col-descricao"></select></label>
+          <label>Valor<select class="zt-campo" id="i-col-valor"></select></label>
+          <label>Entrada (crédito)<select class="zt-campo" id="i-col-entrada"></select></label>
+          <label>Saída (débito)<select class="zt-campo" id="i-col-saida"></select></label>
+        </div>
+        <label class="linha-check"><input class="zt-check" type="checkbox" id="i-inverter"> As compras aparecem positivas (comum em fatura de cartão)</label>
+      </div>
+
+      <div id="passo-conferir" hidden>
+        <div class="zt-cartao conferir">
+          <strong id="i-resumo"></strong>
+          <p class="zt-apoio" id="i-detalhe"></p>
+        </div>
+        <label class="linha-check" id="i-ajuste-linha" hidden><input class="zt-check" type="checkbox" id="i-ajustar"> <span id="i-ajuste-texto"></span></label>
+        <p class="zt-rotulo">Prévia</p>
+        <ul class="previa" id="i-previa"></ul>
+        <p class="erro" id="i-erro" role="alert"></p>
+        <div class="folha-rodape">
+          <button class="zt-botao zt-botao--principal" id="i-confirmar" type="button">Importar</button>
+          <button class="zt-botao zt-botao--texto" id="i-outro" type="button">Escolher outro arquivo</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categorias e regras -->
+  <section class="zt-folha" id="folha-categorias" hidden role="dialog" aria-modal="true" aria-labelledby="categorias-titulo">
+    <header class="folha-topo">
+      <button class="zt-icone-botao" type="button" data-fechar aria-label="Fechar"></button>
+      <h2 id="categorias-titulo">Categorias e regras</h2>
+    </header>
+    <div class="folha-corpo">
+      <p class="zt-rotulo">Regras automáticas</p>
+      <p class="zt-apoio">Quando a palavra aparece na descrição, o lançamento ganha a categoria. Vale para os próximos extratos; o botão abaixo das regras aplica nos antigos.</p>
+      <form class="nova-regra" id="form-regra" autocomplete="off">
+        <input class="zt-campo" id="r-palavra" maxlength="60" placeholder="Palavra, ex.: barbearia" aria-label="Palavra">
+        <select class="zt-campo" id="r-categoria" aria-label="Categoria da regra"></select>
+        <button class="zt-botao zt-botao--principal" type="submit">Adicionar</button>
+      </form>
+      <div class="zt-busca busca-regras">
+        <span id="icone-busca-regras"></span>
+        <input class="zt-campo" id="busca-regras" type="search" placeholder="Buscar regra" aria-label="Buscar regra" autocomplete="off">
+      </div>
+      <ul class="regras" id="lista-regras"></ul>
+      <button class="zt-botao botao-largo" id="reaplicar" type="button">Aplicar as regras aos lançamentos antigos</button>
+
+      <p class="zt-rotulo">Categorias</p>
+      <ul class="linhas" id="lista-categorias"></ul>
+      <form class="nova-regra" id="form-categoria" autocomplete="off">
+        <input class="zt-campo" id="nc-nome" maxlength="40" placeholder="Nova categoria" aria-label="Nome da nova categoria">
+        <select class="zt-campo" id="nc-tipo" aria-label="Tipo da nova categoria"><option value="despesa">Gasto</option><option value="receita">Entrada</option></select>
+        <button class="zt-botao" type="submit">Criar</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Orçamento -->
+  <section class="zt-folha" id="folha-orcamento" hidden role="dialog" aria-modal="true" aria-labelledby="orcamento-titulo">
+    <header class="folha-topo">
+      <button class="zt-icone-botao" type="button" data-fechar aria-label="Fechar"></button>
+      <h2 id="orcamento-titulo">Orçamento do mês</h2>
+    </header>
+    <div class="folha-corpo">
+      <p class="zt-apoio">Quanto você quer gastar por mês em cada categoria. Deixe em branco para não ter limite. Salva sozinho.</p>
+      <ul class="orcamento-campos" id="lista-orcamento"></ul>
+    </div>
+  </section>
+
+  <!-- Opções -->
+  <section class="zt-folha" id="folha-opcoes" hidden role="dialog" aria-modal="true" aria-labelledby="opcoes-titulo">
+    <header class="folha-topo">
+      <button class="zt-icone-botao" type="button" data-fechar aria-label="Fechar"></button>
+      <h2 id="opcoes-titulo">Opções</h2>
+    </header>
+    <div class="folha-corpo">
+      <p class="zt-rotulo">Organizar</p>
+      <div class="linhas">
+        <button class="linha" id="op-importar" type="button"><strong>Importar extrato</strong><small>OFX ou planilha CSV do banco</small></button>
+        <button class="linha" id="op-categorias" type="button"><strong>Categorias e regras</strong><small>Palavras que escolhem a categoria sozinhas</small></button>
+        <button class="linha" id="op-orcamento" type="button"><strong>Orçamento do mês</strong><small>Limite de gasto por categoria</small></button>
+      </div>
+      <p class="zt-rotulo">Seus dados</p>
+      <div class="linhas">
+        <button class="linha" id="op-planilha" type="button"><strong>Exportar planilha</strong><small>Todos os lançamentos em CSV, para Excel ou Google Planilhas</small></button>
+        <button class="linha" id="op-backup" type="button"><strong>Fazer backup</strong><small>Arquivo para levar tudo a outro aparelho, com senha se quiser</small></button>
+        <button class="linha" id="op-restaurar" type="button"><strong>Restaurar backup</strong><small>Troca os dados deste aparelho pelos do arquivo</small></button>
+        <button class="linha perigo" id="op-apagar-tudo" type="button"><strong>Apagar todos os dados</strong><small>Contas, lançamentos, regras e orçamento</small></button>
+      </div>
+      <p class="zt-rotulo">Sobre</p>
+      <div class="linhas">
+        <a class="linha" href="./politica-de-privacidade.html" target="_blank" rel="noopener"><strong>Política de privacidade</strong><small>Nada sai do aparelho</small></a>
+        <div class="linha sobre"><strong>Carteira ZinidTech</strong><small>Versão 1.0. Funciona sem internet e sem conta.</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Diálogo: confirmar e pedir senha -->
+  <section class="zt-folha folha-dialogo" id="dialogo" hidden role="dialog" aria-modal="true" aria-labelledby="dialogo-titulo">
+    <form class="dialogo-caixa" id="form-dialogo" autocomplete="off" novalidate>
+      <h2 id="dialogo-titulo"></h2>
+      <div id="dialogo-texto" class="dialogo-texto"></div>
+      <div id="dialogo-campos" class="formulario"></div>
+      <p class="erro" id="dialogo-erro" role="alert"></p>
+      <div class="folha-rodape">
+        <button class="zt-botao zt-botao--principal" id="dialogo-ok" type="submit">OK</button>
+        <button class="zt-botao zt-botao--texto" id="dialogo-cancelar" type="button">Cancelar</button>
+      </div>
+    </form>
+  </section>
+
+  <script src="./js/zt-comum.js"></script>
+  <script src="./js/dinheiro.js"></script>
+  <script src="./js/extratos.js"></script>
+  <script src="./js/carteira.js"></script>
+  <script src="./js/cofre.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
