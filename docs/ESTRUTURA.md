@@ -4,7 +4,7 @@ A Carteira é um app web feito com HTML, CSS e JavaScript puro. Esse mesmo códi
 Cada plataforma tem a sua pasta, e o que é comum fica em `web/`. É o mesmo modelo da Calculadora, do Autenticador e dos outros apps simples da ZinidTech.
 
 ```
-controle-financeiro/
+carteira/
 ├── web/                         Base de tudo: o site e o conteúdo dos apps
 │   ├── index.html               abas Resumo, Extrato e Contas; folhas de lançamento, conta, importação, regras, orçamento e opções
 │   ├── css/zt-apps.css          padrão visual dos apps ZinidTech (cores, fonte, componentes)
