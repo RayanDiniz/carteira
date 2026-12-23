@@ -10,9 +10,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/RayanDiniz/controle-financeiro/releases/latest/download/Carteira-Android.apk"><img src="https://img.shields.io/badge/Android-baixar%20APK-101114?style=flat-square&logo=android&logoColor=3DDC84" alt="Android"></a>
-  <a href="https://github.com/RayanDiniz/controle-financeiro/releases/latest/download/Carteira-Windows-Instalador.exe"><img src="https://img.shields.io/badge/Windows-baixar-101114?style=flat-square&logo=windows&logoColor=white" alt="Windows"></a>
-  <a href="https://github.com/RayanDiniz/controle-financeiro/releases/latest/download/Carteira-Linux.AppImage"><img src="https://img.shields.io/badge/Linux-baixar-101114?style=flat-square&logo=linux&logoColor=white" alt="Linux"></a>
+  <a href="https://github.com/RayanDiniz/carteira/releases/download/teste-atual/Carteira-Android-teste.apk"><img src="https://img.shields.io/badge/Android-baixar%20APK-101114?style=flat-square&logo=android&logoColor=3DDC84" alt="Android"></a>
+  <a href="https://github.com/RayanDiniz/carteira/releases/latest/download/Carteira-Windows-Instalador.exe"><img src="https://img.shields.io/badge/Windows-baixar-101114?style=flat-square&logo=windows&logoColor=white" alt="Windows"></a>
+  <a href="https://github.com/RayanDiniz/carteira/releases/latest/download/Carteira-Linux.AppImage"><img src="https://img.shields.io/badge/Linux-baixar-101114?style=flat-square&logo=linux&logoColor=white" alt="Linux"></a>
 </p>
 
 <p align="center">
@@ -22,13 +22,16 @@
 
 ## Baixar
 
-A versão mais nova de cada plataforma fica em **[Releases → Latest](https://github.com/RayanDiniz/controle-financeiro/releases/latest)** depois da primeira versão oficial.
+A versão mais nova de cada plataforma fica em **[Releases → Latest](https://github.com/RayanDiniz/carteira/releases/latest)** depois da primeira versão oficial.
 
 | Plataforma | Download |
 |---|---|
-| 🤖 Android | [Carteira-Android.apk](https://github.com/RayanDiniz/controle-financeiro/releases/latest/download/Carteira-Android.apk) |
-| 🪟 Windows | [Instalador](https://github.com/RayanDiniz/controle-financeiro/releases/latest/download/Carteira-Windows-Instalador.exe) · [Portátil, sem instalar](https://github.com/RayanDiniz/controle-financeiro/releases/latest/download/Carteira-Windows-Portatil.exe) |
-| 🐧 Linux | [AppImage](https://github.com/RayanDiniz/controle-financeiro/releases/latest/download/Carteira-Linux.AppImage) · [.deb (Debian, Ubuntu, Mint)](https://github.com/RayanDiniz/controle-financeiro/releases/latest/download/Carteira-Linux.deb) |
+| 🤖 Android | [APK de teste mais novo](https://github.com/RayanDiniz/carteira/releases/download/teste-atual/Carteira-Android-teste.apk) |
+| 🪟 Windows | [Instalador](https://github.com/RayanDiniz/carteira/releases/latest/download/Carteira-Windows-Instalador.exe) · [Portátil, sem instalar](https://github.com/RayanDiniz/carteira/releases/latest/download/Carteira-Windows-Portatil.exe) |
+| 🐧 Linux | [AppImage](https://github.com/RayanDiniz/carteira/releases/latest/download/Carteira-Linux.AppImage) · [.deb (Debian, Ubuntu, Mint)](https://github.com/RayanDiniz/carteira/releases/latest/download/Carteira-Linux.deb) |
+
+O APK do Android é sempre o teste mais novo da `main` (atualizado a cada mudança, sem precisar lançar versão).
+Os instaláveis de Windows e Linux saem na versão oficial mais nova; veja [docs/VERSOES.md](docs/VERSOES.md).
 
 ## Recursos
 

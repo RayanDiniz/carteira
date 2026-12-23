@@ -12,7 +12,7 @@ e as versões antigas continuam lá.
 | `Carteira-Android.apk` | Android |
 
 Como os nomes não mudam de uma versão para outra, estes links sempre apontam para a mais nova:
-`https://github.com/RayanDiniz/controle-financeiro/releases/latest/download/<arquivo>`.
+`https://github.com/RayanDiniz/carteira/releases/latest/download/<arquivo>`.
 
 ## Como lançar uma versão
 
@@ -30,6 +30,10 @@ Sem eles, sai o APK de debug, que também instala.
 ## Pré-releases de teste
 
 Cada push na `main` continua criando uma pré-release `teste-N` só com o APK, para testar no celular. Ela não aparece como Latest.
+
+O APK mais novo da `main` também fica num endereço fixo, que o README usa e que funciona antes de qualquer versão oficial:
+`https://github.com/RayanDiniz/carteira/releases/download/teste-atual/Carteira-Android-teste.apk`.
+A pré-release `teste-atual` é a mesma a cada push; só o arquivo dentro dela é trocado.
 
 Observação: na Play Store, o Google assina o app com a chave dele. Por isso o APK baixado daqui e o app da Play Store não se atualizam um pelo outro;
 para trocar de um para o outro, é preciso desinstalar antes.
